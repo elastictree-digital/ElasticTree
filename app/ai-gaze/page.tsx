@@ -4,13 +4,11 @@ import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
 import AiGazeStudioLink from "@/components/ai-gaze/AiGazeStudioLink";
 import AiGazeStudioEmbed from "@/components/ai-gaze/AiGazeStudioEmbed";
-import DisplayPricingGrid from "@/components/billing/DisplayPricingGrid";
 import {
   aiGazeStats,
   aiGazeInsights,
   aiGazeDeliverables,
   aiGazeApplications,
-  aiGazePricing,
 } from "@/lib/ai-gaze";
 import { ArrowRight, Eye, Sparkles } from "lucide-react";
 
@@ -34,8 +32,8 @@ export default function AiGazePage() {
         actions={
           <>
             <AiGazeStudioLink label="Launch Studio" />
-            <Link href="#pricing" className="btn-secondary">
-              View Pricing <ArrowRight size={16} />
+            <Link href="/contact" className="btn-secondary">
+              Contact <ArrowRight size={16} />
             </Link>
           </>
         }
@@ -118,31 +116,6 @@ export default function AiGazePage() {
               <p className="text-body-sm">{app.desc}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section id="pricing" className="section-py-compact section-flow flow-tint-purple">
-        <div className="page-content">
-          <SectionHeader
-            label="Pricing"
-            title="Choose how your team uses AI Gaze™"
-            subtitle="Per-creative and pack pricing · All prices exclusive of GST"
-            className="mb-10"
-          />
-          <DisplayPricingGrid
-            productName="AI Gaze"
-            plans={aiGazePricing.map((plan) => ({
-              name: plan.name,
-              price: plan.price,
-              period: plan.period,
-              blurb: plan.blurb,
-              features: plan.features,
-              featured: plan.featured,
-              amountInr: plan.amountInr ?? null,
-              href: `mailto:sunilmukkath@elastictree.com?subject=AI%20Gaze%20${encodeURIComponent(plan.name)}`,
-            }))}
-            footnote="Base prices in INR, exclusive of GST · Agency retainers quoted for ongoing volume · Select your country above to pay in local currency (+20% intl)"
-          />
         </div>
       </section>
 

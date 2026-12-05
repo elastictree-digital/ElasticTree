@@ -3,13 +3,11 @@ import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
 import ProductStudioLink from "@/components/studio/ProductStudioLink";
-import DisplayPricingGrid from "@/components/billing/DisplayPricingGrid";
 import {
   TSCRIBE_STUDIO_URL,
   tscribeApplications,
   tscribeDeliverables,
   tscribeInsights,
-  tscribePricing,
   tscribeStats,
 } from "@/lib/t-scribe";
 import { ArrowRight, Mic2, Sparkles } from "lucide-react";
@@ -42,8 +40,8 @@ export default function TScribePage() {
               studioUrl={TSCRIBE_STUDIO_URL}
               label="Launch Studio"
             />
-            <Link href="#pricing" className="btn-secondary">
-              View Pricing <ArrowRight size={16} />
+            <Link href="/contact" className="btn-secondary">
+              Contact <ArrowRight size={16} />
             </Link>
           </>
         }
@@ -131,35 +129,6 @@ export default function TScribePage() {
               <p className="text-body-sm">{app.desc}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section id="pricing" className="section-py-compact section-flow flow-tint-purple">
-        <div className="page-content">
-          <SectionHeader
-            label="Pricing"
-            title="TScribe™ hour banks"
-            subtitle="Lite · Studio · Agency — subscribe via PayU · Overage ₹150/hr · Exclusive of GST"
-            className="mb-10"
-          />
-          <DisplayPricingGrid
-            productName="TScribe"
-            plans={tscribePricing.map((plan) => ({
-              name: plan.name,
-              price: plan.price,
-              period: plan.period,
-              blurb: plan.blurb,
-              features: plan.features,
-              featured: plan.featured,
-              amountInr: plan.amountInr,
-              ctaLabel: plan.ctaLabel,
-              payuSku: plan.payuSku,
-              payuProduct: "tscribe" as const,
-              payuPeriod: "monthly" as const,
-              payuChargeHint: plan.payuChargeHint,
-            }))}
-            footnote="Base prices in INR, exclusive of GST · PayU unlocks your studio for the same email · Lite/Studio packs expire in 90 days · Bundled free with QualView sessions · Enterprise & API on request"
-          />
         </div>
       </section>
 

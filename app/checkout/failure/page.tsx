@@ -13,16 +13,7 @@ export default async function CheckoutFailurePage({
   searchParams: Promise<{ txnid?: string; sku?: string; product?: string }>;
 }) {
   const params = await searchParams;
-  const retryHref =
-    params.product === "tscribe"
-      ? "/t-scribe#pricing"
-      : params.product === "aigaze"
-        ? "/ai-gaze#pricing"
-        : params.product === "qualview"
-          ? "/Qual-view#pricing"
-          : params.product === "ethos"
-            ? "/Ethos-pulse#pricing"
-            : "/contact";
+  const retryHref = "/contact";
 
   return (
     <div className="page-content max-w-lg mx-auto section-py-compact section-stack-sm text-center">

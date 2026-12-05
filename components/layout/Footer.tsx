@@ -22,28 +22,24 @@ const siteNav = [
 const aiGazeNav = [
   { label: "Overview", href: "/ai-gaze" },
   { label: "Features", href: "/ai-gaze#features" },
-  { label: "Pricing", href: "/ai-gaze#pricing" },
   { label: "Studio", href: "/ai-gaze#studio" },
 ];
 
 const tScribeNav = [
   { label: "Overview", href: "/t-scribe" },
   { label: "Features", href: "/t-scribe#features" },
-  { label: "Pricing", href: "/t-scribe#pricing" },
   { label: "Studio", href: "https://www.elastictree.com/TSCRIBE" },
 ];
 
 const qualViewNav = [
   { label: "Overview", href: "/Qual-view" },
   { label: "Features", href: "/Qual-view#features" },
-  { label: "Pricing", href: "/Qual-view#pricing" },
   { label: "Studio", href: "https://www.elastictree.com/qualview" },
 ];
 
 const dataWizNav = [
   { label: "Overview", href: "/data-wiz" },
   { label: "Features", href: "/data-wiz#features" },
-  { label: "Pricing", href: "/data-wiz#pricing" },
 ];
 
 const socialIcons = {

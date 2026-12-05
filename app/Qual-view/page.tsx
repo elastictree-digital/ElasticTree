@@ -3,13 +3,11 @@ import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
 import ProductStudioLink from "@/components/studio/ProductStudioLink";
-import DisplayPricingGrid from "@/components/billing/DisplayPricingGrid";
 import {
   QUALVIEW_STUDIO_URL,
   qualviewApplications,
   qualviewDeliverables,
   qualviewInsights,
-  qualviewPricing,
 } from "@/lib/qual-view";
 import { ArrowRight, Eye, Sparkles } from "lucide-react";
 
@@ -41,8 +39,8 @@ export default function QualViewPage() {
               studioUrl={QUALVIEW_STUDIO_URL}
               label="Launch Studio"
             />
-            <Link href="#pricing" className="btn-secondary">
-              View Pricing <ArrowRight size={16} />
+            <Link href="/contact" className="btn-secondary">
+              Contact <ArrowRight size={16} />
             </Link>
             <span className="inline-flex items-center rounded-full border border-[rgba(232,168,32,0.35)] bg-[rgba(232,168,32,0.1)] px-3 py-1.5 text-xs font-medium text-[var(--amber)]">
               5 min free trial
@@ -128,31 +126,6 @@ export default function QualViewPage() {
               <p className="text-body-sm">{app.desc}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section id="pricing" className="section-py-compact section-flow flow-tint-purple">
-        <div className="page-content">
-          <SectionHeader
-            label="Pricing"
-            title="QualView rate card"
-            subtitle="Launching soon · Per-session pricing · All prices exclusive of GST"
-            className="mb-10"
-          />
-          <DisplayPricingGrid
-            productName="QualView"
-            plans={qualviewPricing.map((plan) => ({
-              name: plan.name,
-              price: plan.price,
-              period: plan.period,
-              blurb: plan.blurb,
-              features: plan.features,
-              featured: plan.featured,
-              amountInr: plan.amountInr ?? null,
-              href: `mailto:sunilmukkath@elastictree.com?subject=QualView%20${encodeURIComponent(plan.name)}`,
-            }))}
-            footnote="Base prices in INR, exclusive of GST · Traditional agency IDIs in India often cost ₹10,000–21,000 per respondent · Select your country above to pay in local currency (+20% intl)"
-          />
         </div>
       </section>
 

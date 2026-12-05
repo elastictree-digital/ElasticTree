@@ -4,13 +4,11 @@ import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
 import ProductStudioLink from "@/components/studio/ProductStudioLink";
-import DisplayPricingGrid from "@/components/billing/DisplayPricingGrid";
 import {
   SURVEY_STUDIO_URL,
   surveyStudioApplications,
   surveyStudioDeliverables,
   surveyStudioInsights,
-  surveyStudioPricing,
   surveyStudioStats,
   surveyStudioWorkflow,
 } from "@/lib/survey-studio";
@@ -55,8 +53,8 @@ export default function SurveyStudioPage() {
               studioUrl={SURVEY_STUDIO_URL}
               label="Launch Studio"
             />
-            <Link href="#pricing" className="btn-secondary">
-              Pilot access <ArrowRight size={16} />
+            <Link href="/contact" className="btn-secondary">
+              Contact <ArrowRight size={16} />
             </Link>
           </>
         }
@@ -157,29 +155,6 @@ export default function SurveyStudioPage() {
               <p className="text-body-sm">{app.desc}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section id="pricing" className="section-py-compact section-flow flow-tint-purple">
-        <div className="page-content">
-          <SectionHeader
-            label="Pricing"
-            title="Survey Studio pilot"
-            subtitle="Test phase · Quote-led · Exclusive of GST"
-            className="mb-10"
-          />
-          <DisplayPricingGrid
-            productName="Survey Studio"
-            plans={surveyStudioPricing.map((plan) => ({
-              name: plan.name,
-              price: plan.price,
-              period: plan.period,
-              blurb: plan.blurb,
-              features: [...plan.features],
-              cta: plan.cta,
-              highlighted: plan.highlighted,
-            }))}
-          />
         </div>
       </section>
 

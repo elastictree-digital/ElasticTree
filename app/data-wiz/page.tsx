@@ -4,14 +4,12 @@ import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
 import ProductStudioLink from "@/components/studio/ProductStudioLink";
-import DisplayPricingGrid from "@/components/billing/DisplayPricingGrid";
 import CrosstabPreview from "@/components/data-wiz/CrosstabPreview";
 import {
   DATAWIZ_STUDIO_URL,
   datawizApplications,
   datawizDeliverables,
   datawizInsights,
-  datawizPricing,
   datawizStats,
   datawizWorkflow,
 } from "@/lib/data-wiz";
@@ -56,8 +54,8 @@ export default function DataWizPage() {
               studioUrl={DATAWIZ_STUDIO_URL}
               label="Launch Studio"
             />
-            <Link href="#pricing" className="btn-secondary">
-              View Pricing <ArrowRight size={16} />
+            <Link href="/contact" className="btn-secondary">
+              Contact <ArrowRight size={16} />
             </Link>
           </>
         }
@@ -159,31 +157,6 @@ export default function DataWizPage() {
               <p className="text-body-sm">{app.desc}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section id="pricing" className="section-py-compact section-flow flow-tint-purple">
-        <div className="page-content">
-          <SectionHeader
-            label="Pricing"
-            title="DataWiz rate card"
-            subtitle="Launching soon · Per-dataset pricing · All prices exclusive of GST"
-            className="mb-10"
-          />
-          <DisplayPricingGrid
-            productName="DataWiz"
-            plans={datawizPricing.map((plan) => ({
-              name: plan.name,
-              price: plan.price,
-              period: plan.period,
-              blurb: plan.blurb,
-              features: plan.features,
-              featured: plan.featured,
-              amountInr: plan.amountInr ?? null,
-              href: `mailto:sunilmukkath@elastictree.com?subject=DataWiz%20${encodeURIComponent(plan.name)}`,
-            }))}
-            footnote="Base prices in INR, exclusive of GST · Final quote confirmed after reviewing your questionnaire · Select your country above to pay in local currency (+20% intl)"
-          />
         </div>
       </section>
 

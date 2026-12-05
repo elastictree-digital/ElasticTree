@@ -28,28 +28,24 @@ const siteLinks = [
 const aiGazeLinks = [
   { href: "/ai-gaze", label: "Overview" },
   { href: "/ai-gaze#features", label: "Features" },
-  { href: "/ai-gaze#pricing", label: "Pricing" },
   { href: "/ai-gaze#studio", label: "Studio" },
 ];
 
 const tScribeLinks = [
   { href: "/t-scribe", label: "Overview" },
   { href: "/t-scribe#features", label: "Features" },
-  { href: "/t-scribe#pricing", label: "Pricing" },
   { href: "https://www.elastictree.com/TSCRIBE", label: "Studio", external: true },
 ];
 
 const qualViewLinks = [
   { href: "/Qual-view", label: "Overview" },
   { href: "/Qual-view#features", label: "Features" },
-  { href: "/Qual-view#pricing", label: "Pricing" },
   { href: "https://www.elastictree.com/qualview", label: "Studio", external: true },
 ];
 
 const dataWizLinks = [
   { href: "/data-wiz", label: "Overview" },
   { href: "/data-wiz#features", label: "Features" },
-  { href: "/data-wiz#pricing", label: "Pricing" },
   // Studio opens via Launch Studio CTA (sign-in modal) — not a bare link
 ];
 
