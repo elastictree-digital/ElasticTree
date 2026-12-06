@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Capabilities & Methods",
   description:
-    "Elastic Tree's research capabilities: analytics, sensory science, syndicated research, impact studies, market research, AI Gaze™ eye-tracking, and predictive analytics.",
+    "Elastic Tree's research capabilities: market research, analytics, sensory science, Table Share® syndicated intelligence, and published impact studies.",
   openGraph: {
     title: "Capabilities | Elastic Tree",
     description:
-      "Custom marketing research and advanced methods — from brand health to AI Gaze™ visual attention testing.",
+      "Custom marketing research — from brand health and analytics to sensory tests, Table Share®, and social studies.",
   },
 };
 

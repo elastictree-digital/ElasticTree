@@ -17,6 +17,11 @@ export interface Post {
   industry?: string;
   hasPdf?: boolean;
   pdfUrl?: string;
+  ctaTitle?: string;
+  ctaBody?: string;
+  ctaHref?: string;
+  ctaLabel?: string;
+  leadDownloadHref?: string;
   content: string;
 }
 
@@ -109,9 +114,15 @@ Elastic Tree deployed **AI Gaze™** — our proprietary AI-simulated eye-tracki
     tags: ["Impact"],
     date: "2026-03-01",
     hasPdf: false,
+    leadDownloadHref: "/downloads/her-perspective-infographic.svg",
+    ctaTitle: "More impact research",
+    ctaBody:
+      "Read Women in Indian Media and other social studies from Elastic Tree.",
+    ctaHref: "/casestudies/looking-for-her-in-the-headlines",
+    ctaLabel: "Related study",
     content: `Prevention beats policing—India needs a culture fix, not just a law enforcement fix. 3,414 women across 16 Indian cities mentioned Women's Safety (39%) as the top priority. However, 56% prefer school-based gender training over enforcement.
 
-Read our "Her Perspective 2026" survey to see what women across 16 cities are telling policymakers and brands. [Contact us](/contact) for the full report.`,
+Read the "Her Perspective 2026" findings below. Share your name, organisation, and email to download the infographic.`,
   },
   {
     slug: "why-custom-marketing-research-matters",
@@ -412,7 +423,7 @@ Thorough market research and a clear understanding of your business strategy are
     excerpt:
       "A pioneering smart machine for baby bottle cleaning, sterilization, and drying needed to understand consumer acceptance and price sensitivity before launch across Indian markets.",
     readTime: "2 min read",
-    tags: ["Sensory Science", "Market Research"],
+    tags: ["Market Research"],
     date: "2025-01-01",
     content: `**Industry:** Baby Care
 **Client:** Medical Professional

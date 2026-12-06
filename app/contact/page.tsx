@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Mail, MapPin, Send, AlertCircle, Phone } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
-import { LinkedInIcon, InstagramIcon } from "@/components/ui/SocialIcons";
+import { LinkedInIcon } from "@/components/ui/SocialIcons";
 import {
   CONTACT_EMAIL,
   contactChannels,
@@ -12,7 +12,6 @@ import {
 
 const socialIcons = {
   LinkedIn: LinkedInIcon,
-  Instagram: InstagramIcon,
 } as const;
 
 export default function ContactPage() {

@@ -11,6 +11,7 @@ import { DATAWIZ_STUDIO_URL } from "@/lib/data-wiz";
 import { QUALVIEW_STUDIO_URL } from "@/lib/qual-view";
 import { TSCRIBE_STUDIO_URL } from "@/lib/t-scribe";
 import { Menu, X } from "lucide-react";
+import SiteSearch from "@/components/layout/SiteSearch";
 
 const siteLinks = [
   { href: "/", label: "Home" },
@@ -22,6 +23,7 @@ const siteLinks = [
   // Survey Studio nav tab hidden for now — page remains at /survey-studio
   // All studios stay out of public nav during test phase (/studio hub is noindex)
   { href: "/casestudies", label: "Case Studies" },
+  { href: "/team", label: "Team" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -270,16 +272,18 @@ export default function Navbar() {
           })}
         </ul>
 
-        <div className="hidden lg:flex items-center gap-3 shrink-0">{studioCta()}</div>
-
-        <button
-          className="lg:hidden p-2 -mr-2 text-slate-300 hover:text-[var(--amber)] transition-colors relative z-50"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {!isAiGaze && !isTScribe && !isQualView && !isDataWiz ? <SiteSearch /> : null}
+          <div className="hidden lg:flex items-center">{studioCta()}</div>
+          <button
+            className="lg:hidden p-2 -mr-2 text-slate-300 hover:text-[var(--amber)] transition-colors relative z-50"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </nav>
 
       {open && (

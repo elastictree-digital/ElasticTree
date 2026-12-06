@@ -16,7 +16,7 @@ export default function CapabilitiesShowcase() {
       <SectionBlock
         label="Products & Services"
         title={<>The Full Stack of <span className="text-gradient-amber">Behavioural Intelligence</span></>}
-        subtitle="Six integrated pillars — from what people eat to what draws their eye — delivered by one specialist team."
+        subtitle="Five research pillars — from how people choose to how they eat and what they care about — delivered by one specialist team."
         action={
           <div className="hidden sm:block shrink-0">
             <Link href="/capabilities" className="btn-secondary text-sm">

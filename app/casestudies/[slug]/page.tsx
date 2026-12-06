@@ -5,6 +5,7 @@ import { getPostBySlug, getRelatedPosts, posts, type PostTag } from "@/lib/posts
 import { renderPostContent } from "@/lib/renderPostContent";
 import PostCard from "@/components/casestudies/PostCard";
 import PageHero from "@/components/ui/PageHero";
+import LeadDownloadForm from "@/components/casestudies/LeadDownloadForm";
 import type { Metadata } from "next";
 
 const tagColors: Record<PostTag, { bg: string; color: string }> = {
@@ -102,15 +103,25 @@ export default async function PostPage({
           {renderPostContent(post.content)}
         </article>
 
+        {post.leadDownloadHref ? (
+          <div className="mt-12">
+            <LeadDownloadForm
+              downloadHref={post.leadDownloadHref}
+              source={post.slug}
+            />
+          </div>
+        ) : null}
+
         <div className="mt-16 max-w-md section-stack-sm">
           <p className="font-display font-black text-display-md text-white leading-tight">
-            Want similar insights for your brand?
+            {post.ctaTitle ?? "Want similar insights for your brand?"}
           </p>
           <p className="text-body-md">
-            Tell us your business challenge and we&apos;ll design the right research approach.
+            {post.ctaBody ??
+              "Tell us your business challenge and we'll design the right research approach."}
           </p>
-          <Link href="/contact" className="btn-primary text-sm">
-            Get in Touch <ArrowRight size={16} />
+          <Link href={post.ctaHref ?? "/contact"} className="btn-primary text-sm">
+            {post.ctaLabel ?? "Get in Touch"} <ArrowRight size={16} />
           </Link>
         </div>
       </div>

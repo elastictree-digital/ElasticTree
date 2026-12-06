@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ETLogo from "./ETLogo";
 import AiGazeLogo from "./AiGazeLogo";
-import { LinkedInIcon, InstagramIcon } from "@/components/ui/SocialIcons";
+import { LinkedInIcon } from "@/components/ui/SocialIcons";
 import { contactChannels, hqSummary, socialLinks } from "@/lib/contact";
 
 const siteNav = [
@@ -16,6 +16,7 @@ const siteNav = [
   // Survey Studio nav tab hidden for now — page remains at /survey-studio
   // All studios stay out of public nav during test phase
   { label: "Case Studies", href: "/casestudies" },
+  { label: "Team", href: "/team" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -44,7 +45,6 @@ const dataWizNav = [
 
 const socialIcons = {
   LinkedIn: LinkedInIcon,
-  Instagram: InstagramIcon,
 } as const;
 
 export default function Footer() {
@@ -90,7 +90,7 @@ export default function Footer() {
                     ? "Live qualitative viewing room — moderator, respondents, observers, transcript, and ET PPTX."
                     : isDataWiz
                       ? "Crosstab studio — stub × banner tables, nested breaks, significance, and Excel packs."
-                      : "Market research for FMCG and food-service brands. Smart decisions, simply made — since 2014."}
+                      : "Market research that shows how people think, choose, and act. Smart decisions, simply made — since 2014."}
             </p>
             {!isProductPilot && (
               <div className="flex gap-2">

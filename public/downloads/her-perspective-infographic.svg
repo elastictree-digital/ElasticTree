@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" role="img" aria-labelledby="title desc">
+  <title id="title">Her Perspective 2026</title>
+  <desc id="desc">3,414 women across 16 Indian cities. Women's safety is the top priority for 39%. 56% prefer school-based gender training over enforcement.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a1f4a"/>
+      <stop offset="100%" stop-color="#103870"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#bg)"/>
+  <text x="80" y="110" fill="#5eead4" font-family="Georgia, serif" font-size="22" letter-spacing="4">ELASTIC TREE</text>
+  <text x="80" y="190" fill="#ffffff" font-family="Georgia, serif" font-size="56" font-weight="700">Her Perspective</text>
+  <text x="80" y="250" fill="#e8a820" font-family="Georgia, serif" font-size="28">2026</text>
+  <text x="80" y="330" fill="#cbd5e1" font-family="Georgia, serif" font-size="24">What women across urban India are telling policymakers and brands.</text>
+
+  <rect x="80" y="400" width="280" height="220" rx="20" fill="rgba(45,212,191,0.12)" stroke="rgba(45,212,191,0.35)"/>
+  <text x="220" y="490" text-anchor="middle" fill="#5eead4" font-family="Georgia, serif" font-size="48" font-weight="700">3,414</text>
+  <text x="220" y="545" text-anchor="middle" fill="#e2e8f0" font-family="Georgia, serif" font-size="20">women surveyed</text>
+
+  <rect x="400" y="400" width="280" height="220" rx="20" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.35)"/>
+  <text x="540" y="490" text-anchor="middle" fill="#38bdf8" font-family="Georgia, serif" font-size="48" font-weight="700">16</text>
+  <text x="540" y="545" text-anchor="middle" fill="#e2e8f0" font-family="Georgia, serif" font-size="20">Indian cities</text>
+
+  <rect x="720" y="400" width="280" height="220" rx="20" fill="rgba(232,168,32,0.12)" stroke="rgba(232,168,32,0.35)"/>
+  <text x="860" y="490" text-anchor="middle" fill="#e8a820" font-family="Georgia, serif" font-size="48" font-weight="700">39%</text>
+  <text x="860" y="535" text-anchor="middle" fill="#e2e8f0" font-family="Georgia, serif" font-size="18">name women's safety</text>
+  <text x="860" y="562" text-anchor="middle" fill="#e2e8f0" font-family="Georgia, serif" font-size="18">as the top priority</text>
+
+  <rect x="80" y="680" width="920" height="280" rx="20" fill="rgba(16,52,102,0.7)" stroke="rgba(255,255,255,0.08)"/>
+  <text x="120" y="760" fill="#ffffff" font-family="Georgia, serif" font-size="32" font-weight="700">Prevention beats policing</text>
+  <text x="120" y="820" fill="#cbd5e1" font-family="Georgia, serif" font-size="24">56% prefer school-based gender training</text>
+  <text x="120" y="860" fill="#cbd5e1" font-family="Georgia, serif" font-size="24">over a law-enforcement-only fix.</text>
+  <text x="120" y="920" fill="#94a3b8" font-family="Georgia, serif" font-size="20">India needs a culture fix, not just more policing.</text>
+
+  <text x="80" y="1260" fill="#94a3b8" font-family="Georgia, serif" font-size="18">elastictree.com · Smart decisions, simply made — since 2014</text>
+</svg>

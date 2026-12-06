@@ -15,8 +15,20 @@ export default function LeadershipTeam() {
           label="Meet The Team"
           title={<>Researchers You Work With <span className="text-gradient-amber">Directly</span></>}
           subtitle="Senior leaders across analytics, branding, strategy, and field operations — the same people who scope your study run it."
+          action={
+            <div className="hidden sm:block shrink-0">
+              <Link href="/team" className="btn-secondary text-sm">
+                Team page <ArrowRight size={14} />
+              </Link>
+            </div>
+          }
         >
           <TeamGrid members={teamMembers} columns={4} />
+          <div className="flex justify-center sm:hidden pt-2">
+            <Link href="/team" className="btn-secondary text-sm">
+              Team page <ArrowRight size={14} />
+            </Link>
+          </div>
         </SectionBlock>
 
         <hr className="divider-subtle" />

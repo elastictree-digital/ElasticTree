@@ -87,7 +87,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Elastic Tree | AI-Powered Market Research",
-    description: "Smart Decisions, Simply Made. AI-powered market research from India's specialist FMCG and food-service research firm.",
+    description: "Smart Decisions, Simply Made. Market research that shows how people think, choose, and act — India and global.",
     creator: "@elastictree",
   },
   robots: {

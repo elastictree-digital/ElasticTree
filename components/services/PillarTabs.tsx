@@ -1,15 +1,13 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const tabs = [
+  { id: "market-research", label: "Market Research" },
   { id: "analytics", label: "Analytics" },
   { id: "sensory", label: "Sensory Science" },
   { id: "syndicated", label: "Syndicated" },
   { id: "impact", label: "Impact" },
-  { id: "market-research", label: "Market Research" },
 ];
 
 export default function PillarTabs({ activeId }: { activeId?: string }) {

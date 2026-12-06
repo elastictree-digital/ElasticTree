@@ -8,77 +8,6 @@ import {
 
 const pillars = [
   {
-    id: "analytics",
-    icon: BarChart3,
-    label: "Analytics",
-    color: "#e8a820",
-    tagline: "Transform complexity into clarity",
-    summary:
-      "Advanced quantitative analytics that uncover the 'why' behind human choices, enabling data-driven product and communication decisions.",
-    methods: [
-      "MaxDiff (Best-Worst Scaling) for feature & claim prioritisation",
-      "Conjoint & TURF analysis for product configuration",
-      "Segmentation & cluster analysis — psychographic & behavioural",
-      "Regression-based driver analysis for KPI improvement",
-      "Key driver analysis (KDA) for brand equity and CX",
-      "Volumetric forecasting and adoption modelling",
-    ],
-    usedFor: ["Product development", "Portfolio optimisation", "Ad claim testing", "Pricing research"],
-  },
-  {
-    id: "sensory",
-    icon: FlaskConical,
-    label: "Sensory Science",
-    color: "#2dd4bf",
-    tagline: "Science of taste, texture, and perception",
-    summary:
-      "Specialist sensory evaluation using trained panels and affective testing with real people — purpose-built for FMCG, food & beverage, personal care, and fragrance categories.",
-    methods: [
-      "Trained descriptive analysis (QDA / Spectrum method)",
-      "Affective testing — central location and home-use tests (HUT)",
-      "Temporal methods: TDS (Temporal Dominance of Sensations)",
-      "CATA / RATA (Check-All-That-Apply / Rate-All-That-Apply)",
-      "Sensory shelf-life and stability evaluation",
-      "Fragrance / flavour optimisation in partnership with ingredient suppliers",
-    ],
-    usedFor: ["Recipe reformulation", "Product launch", "NPD screening", "Shelf-life testing"],
-  },
-  {
-    id: "syndicated",
-    icon: Database,
-    label: "Syndicated Research",
-    color: "#38bdf8",
-    tagline: "Ready intelligence, shared cost",
-    summary:
-      "Proprietary multi-client trackers and panels that deliver continuous, cost-efficient intelligence across food-service, media, and FMCG categories.",
-    methods: [
-      "Table Share® — India's dedicated out-of-home food-service panel (16 cities)",
-      "Monthly FMCG household behaviour tracker",
-      "Annual media consumption & OTT habits study",
-      "Quarterly brand health monitor (sector-specific)",
-      "Category trend reports with year-on-year benchmarks",
-    ],
-    usedFor: ["Market sizing", "Category trends", "Competitive benchmarking", "Entry decisions"],
-  },
-  {
-    id: "impact",
-    icon: TrendingUp,
-    label: "Impact Research",
-    color: "#14b8a6",
-    tagline: "Measure what matters beyond profit",
-    summary:
-      "Specialised social research for CSR programmes, government schemes, and impact organisations — rigorous measurement of social, environmental, and community outcomes.",
-    methods: [
-      "Community baseline surveys and needs assessments",
-      "Government programme evaluation and reach studies",
-      "ESG outcome mapping and stakeholder interviews",
-      "Beneficiary satisfaction & perception tracking",
-      "Social return on investment (SROI) frameworks",
-      "Longitudinal impact assessment panels",
-    ],
-    usedFor: ["CSR reporting", "ESG disclosures", "Government schemes", "NGO impact measurement"],
-  },
-  {
     id: "market-research",
     icon: Search,
     label: "Market Research",
@@ -95,6 +24,71 @@ const pillars = [
       "Qualitative: FGDs, in-depth interviews, ethnography",
     ],
     usedFor: ["Brand strategy", "New category entry", "CX improvement", "Campaign effectiveness"],
+  },
+  {
+    id: "analytics",
+    icon: BarChart3,
+    label: "Analytics",
+    color: "#e8a820",
+    tagline: "Transform complexity into clarity",
+    summary:
+      "Advanced quantitative analytics that uncover the 'why' behind human choices, enabling data-driven product and communication decisions.",
+    methods: [
+      "MaxDiff (Best-Worst Scaling) for feature & claim prioritisation",
+      "Conjoint & TURF analysis for product configuration",
+      "Segmentation & cluster analysis — psychographic & behavioural",
+      "Regression-based driver analysis for KPI improvement",
+      "Key driver analysis (KDA) for brand equity and CX",
+    ],
+    usedFor: ["Product development", "Portfolio optimisation", "Ad claim testing", "Pricing research"],
+  },
+  {
+    id: "sensory",
+    icon: FlaskConical,
+    label: "Sensory Science",
+    color: "#2dd4bf",
+    tagline: "Science of taste, texture, and perception",
+    summary:
+      "Trained sensory panels and consumer taste tests for food, beverage, and personal care — measuring how people actually experience products.",
+    methods: [
+      "Trained sensory panels for product development",
+      "Central location tests (CLT) with real consumers",
+      "In-home sequential and comparative taste tests",
+      "Blind product evaluation for recipe and flavour decisions",
+    ],
+    usedFor: ["Recipe reformulation", "Product launch", "NPD screening", "Taste & texture testing"],
+  },
+  {
+    id: "syndicated",
+    icon: Database,
+    label: "Syndicated Research",
+    color: "#38bdf8",
+    tagline: "Ready intelligence, shared cost",
+    summary:
+      "Table Share® — Elastic Tree's proprietary food-service panel tracking dish-level eating behaviour across urban India.",
+    methods: [
+      "Table Share® — India's dedicated out-of-home food-service panel (16 cities)",
+      "Dish-level consumption by occasion, effort, and frequency",
+      "City and channel readouts for food-service brands",
+      "Interactive dashboard and analysis support",
+    ],
+    usedFor: ["Occasion mapping", "Menu & category decisions", "City prioritisation", "Food-service growth"],
+  },
+  {
+    id: "impact",
+    icon: TrendingUp,
+    label: "Impact Research",
+    color: "#14b8a6",
+    tagline: "Social questions, public evidence",
+    summary:
+      "Published social and public-issue studies — including Her Perspective and Women in Indian Media — that put women's voices and representation on the record.",
+    methods: [
+      "Large-scale social surveys across Indian cities",
+      "Media content analysis of gender representation",
+      "Public-issue research for policymakers and brands",
+      "Open findings and infographics for wider use",
+    ],
+    usedFor: ["Women's safety", "Gender in media", "Public discourse", "Social insight"],
   },
 ];
 
@@ -179,7 +173,7 @@ export default function CapabilitiesPage() {
     <>
       <PageHero
         eyebrow="Capabilities"
-        title={<>Six Pillars. <span className="text-gradient-amber">One Team.</span></>}
+        title={<>Five Pillars. <span className="text-gradient-amber">One Team.</span></>}
         subtitle="Custom marketing research — from product optimisation and brand health to predictive analytics — built to show how people think, choose, and act in the real world."
       />
 

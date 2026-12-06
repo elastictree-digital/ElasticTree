@@ -7,6 +7,7 @@ type ContactPayload = {
   email?: string;
   message?: string;
   consent?: boolean;
+  source?: string;
 };
 
 export async function POST(request: Request) {
@@ -27,7 +28,11 @@ export async function POST(request: Request) {
   const name = body.name?.trim();
   const company = body.company?.trim();
   const email = body.email?.trim();
-  const message = body.message?.trim();
+  const source = body.source?.trim();
+  const isLeadDownload = source === "her-perspective";
+  const message =
+    body.message?.trim() ||
+    (isLeadDownload ? "Her Perspective infographic download" : "");
 
   if (!body.consent) {
     return Response.json(
@@ -58,10 +63,11 @@ export async function POST(request: Request) {
   const from = process.env.CONTACT_FROM_EMAIL ?? "Elastic Tree Website <onboarding@resend.dev>";
 
   const html = `
-    <h2>New website enquiry</h2>
+    <h2>${isLeadDownload ? "Her Perspective download" : "New website enquiry"}</h2>
     <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-    <p><strong>Company:</strong> ${escapeHtml(company)}</p>
+    <p><strong>Organisation:</strong> ${escapeHtml(company)}</p>
     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+    ${source ? `<p><strong>Source:</strong> ${escapeHtml(source)}</p>` : ""}
     <p><strong>Message:</strong></p>
     <p>${escapeHtml(message).replace(/\n/g, "<br />")}</p>
   `;
@@ -76,7 +82,9 @@ export async function POST(request: Request) {
       from,
       to: [to],
       reply_to: email,
-      subject: `Website enquiry — ${name} (${company})`,
+      subject: isLeadDownload
+        ? `Her Perspective download — ${name} (${company})`
+        : `Website enquiry — ${name} (${company})`,
       html,
     }),
   });

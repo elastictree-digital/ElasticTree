@@ -80,7 +80,6 @@ export const contactEmailDetail = {
 
 export const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/elastic-tree" },
-  { label: "Instagram", href: "https://instagram.com/elastictree" },
 ] as const;
 
 export const officeDetails = offices.map((office) => ({
