@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Team",
   description:
-    "Meet the Elastic Tree research team — senior leaders across analytics, branding, strategy, and field operations.",
+    "Meet the Elastic Tree research team — Sunil George Mukkath, Ambika Chandrasekar, Ravikumar Narayanan, and Shilaja Balasubramanian.",
 };
 
 export default function TeamLayout({ children }: { children: React.ReactNode }) {

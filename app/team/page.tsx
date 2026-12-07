@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
-import TeamGrid from "@/components/team/TeamGrid";
+import TeamBios from "@/components/team/TeamBios";
 import { teamMembers, offices, companyIntro } from "@/lib/team";
 
 export default function TeamPage() {
@@ -18,7 +18,7 @@ export default function TeamPage() {
       />
 
       <section className="page-content section-py">
-        <TeamGrid members={teamMembers} columns={4} />
+        <TeamBios members={teamMembers} />
       </section>
 
       <section className="page-content section-py-compact border-t border-white/[0.06]">
