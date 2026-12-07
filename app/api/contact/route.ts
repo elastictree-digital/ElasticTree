@@ -1,5 +1,16 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { CONTACT_EMAIL } from "@/lib/contact";
+import {
+  HER_PERSPECTIVE_PDF_FILENAME,
+  HER_PERSPECTIVE_PDF_PATH,
+  herPerspectiveVisitorHtml,
+  herPerspectiveVisitorSubject,
+  herPerspectiveVisitorText,
+} from "@/lib/her-perspective-email";
 import { clientIp, rateLimit, tooManyRequests } from "@/lib/rate-limit";
+
+export const runtime = "nodejs";
 
 type ContactPayload = {
   name?: string;
@@ -9,6 +20,33 @@ type ContactPayload = {
   consent?: boolean;
   source?: string;
 };
+
+type ResendPayload = {
+  from: string;
+  to: string[];
+  reply_to?: string;
+  subject: string;
+  html: string;
+  text?: string;
+  attachments?: { filename: string; content: string }[];
+};
+
+async function sendResendEmail(apiKey: string, payload: ResendPayload) {
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const detail = await res.text();
+    console.error("Resend error:", detail);
+    return false;
+  }
+  return true;
+}
 
 export async function POST(request: Request) {
   const ip = clientIp(request);
@@ -62,6 +100,41 @@ export async function POST(request: Request) {
   const to = process.env.CONTACT_TO_EMAIL ?? CONTACT_EMAIL;
   const from = process.env.CONTACT_FROM_EMAIL ?? "Elastic Tree Website <onboarding@resend.dev>";
 
+  if (isLeadDownload) {
+    let pdf: Buffer;
+    try {
+      pdf = await readFile(path.join(process.cwd(), HER_PERSPECTIVE_PDF_PATH));
+    } catch (err) {
+      console.error("Her Perspective PDF missing:", err);
+      return Response.json(
+        { error: "The infographic is not available right now. Please try again later." },
+        { status: 500 },
+      );
+    }
+
+    const sentToVisitor = await sendResendEmail(apiKey, {
+      from,
+      to: [email],
+      reply_to: CONTACT_EMAIL,
+      subject: herPerspectiveVisitorSubject(),
+      html: herPerspectiveVisitorHtml(name),
+      text: herPerspectiveVisitorText(name),
+      attachments: [
+        {
+          filename: HER_PERSPECTIVE_PDF_FILENAME,
+          content: pdf.toString("base64"),
+        },
+      ],
+    });
+
+    if (!sentToVisitor) {
+      return Response.json(
+        { error: "We could not email the infographic. Please try again or write to us directly." },
+        { status: 502 },
+      );
+    }
+  }
+
   const html = `
     <h2>${isLeadDownload ? "Her Perspective download" : "New website enquiry"}</h2>
     <p><strong>Name:</strong> ${escapeHtml(name)}</p>
@@ -72,33 +145,24 @@ export async function POST(request: Request) {
     <p>${escapeHtml(message).replace(/\n/g, "<br />")}</p>
   `;
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      reply_to: email,
-      subject: isLeadDownload
-        ? `Her Perspective download — ${name} (${company})`
-        : `Website enquiry — ${name} (${company})`,
-      html,
-    }),
+  const notifiedTeam = await sendResendEmail(apiKey, {
+    from,
+    to: [to],
+    reply_to: email,
+    subject: isLeadDownload
+      ? `Her Perspective download — ${name} (${company})`
+      : `Website enquiry — ${name} (${company})`,
+    html,
   });
 
-  if (!res.ok) {
-    const detail = await res.text();
-    console.error("Resend error:", detail);
+  if (!notifiedTeam && !isLeadDownload) {
     return Response.json(
       { error: "We could not send your message. Please try again or email us directly." },
       { status: 502 },
     );
   }
 
-  return Response.json({ ok: true });
+  return Response.json({ ok: true, emailed: isLeadDownload });
 }
 
 function escapeHtml(value: string) {

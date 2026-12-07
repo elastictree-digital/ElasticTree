@@ -105,10 +105,7 @@ export default async function PostPage({
 
         {post.leadDownloadHref ? (
           <div className="mt-12">
-            <LeadDownloadForm
-              downloadHref={post.leadDownloadHref}
-              source={post.slug}
-            />
+            <LeadDownloadForm source={post.slug} />
           </div>
         ) : null}
 

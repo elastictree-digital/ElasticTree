@@ -114,7 +114,7 @@ Elastic Tree deployed **AI Gaze™** — our proprietary AI-simulated eye-tracki
     tags: ["Impact"],
     date: "2026-03-01",
     hasPdf: false,
-    leadDownloadHref: "/downloads/her-perspective-infographic.svg",
+    leadDownloadHref: "/downloads/her-perspective-infographics-march-2026.pdf",
     ctaTitle: "More impact research",
     ctaBody:
       "Read Women in Indian Media and other social studies from Elastic Tree.",
@@ -122,7 +122,7 @@ Elastic Tree deployed **AI Gaze™** — our proprietary AI-simulated eye-tracki
     ctaLabel: "Related study",
     content: `Prevention beats policing—India needs a culture fix, not just a law enforcement fix. 3,414 women across 16 Indian cities mentioned Women's Safety (39%) as the top priority. However, 56% prefer school-based gender training over enforcement.
 
-Read the "Her Perspective 2026" findings below. Share your name, organisation, and email to download the infographic.`,
+Read the "Her Perspective 2026" findings below. Share your name, organisation, and email — we will send the infographic as a PDF.`,
   },
   {
     slug: "why-custom-marketing-research-matters",

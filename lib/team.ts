@@ -30,7 +30,7 @@ export const teamMembers: TeamMember[] = [
     role: "Director — Strategy & Insights",
     image: "/team/ravikumar-jayaprakash.jpg",
     linkedin: "https://www.linkedin.com/in/ravikumar-narayanan/",
-    bio: "Ravi is a consumer insights professional with over 25 years of experience across Kantar, Nielsen, HP, and Dynata, and currently leads strategy-driven and public opinion research at Elastic Tree. Combining an exploratory mindset with a process-driven approach, he translates consumer needs into practical strategy. He has led large-scale primary research across FMCG, technology, BFSI, and retail in Indian and global markets. His recent focus centres on improving measurement accuracy and applying public insights to citizen-centric policy initiatives, acting as a collaborative partner for complex challenges.",
+    bio: "Ravi is a consumer insights professional with over 25 years of experience across Kantar, Nielsen, HP, and Dynata, and currently leads strategic projects and Public Opinion Research at Elastic Tree. Combining an exploratory mindset with a process-driven approach, he translates consumer needs into practical strategy. He has led large-scale primary research across FMCG, technology, BFSI, and retail in Indian and global markets. His recent focus centres on improving measurement accuracy and applying public insights to citizen-centric policy initiatives, acting as a collaborative partner for complex challenges.",
   },
   {
     id: "shilaja",

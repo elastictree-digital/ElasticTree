@@ -1,36 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { AlertCircle, Download } from "lucide-react";
+import { AlertCircle, Mail } from "lucide-react";
 
 type Props = {
-  downloadHref: string;
   source: string;
   heading?: string;
   description?: string;
 };
 
 export default function LeadDownloadForm({
-  downloadHref,
   source,
-  heading = "Download the infographic",
-  description = "Enter your name, organisation, and email — the file downloads straight away.",
+  heading = "Email me the infographic",
+  description = "Enter your name, organisation, and email — we will send the PDF to you.",
 }: Props) {
   const [form, setForm] = useState({ name: "", company: "", email: "" });
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
-
-  function triggerDownload() {
-    const a = document.createElement("a");
-    a.href = downloadHref;
-    a.download = downloadHref.split("/").pop() ?? "download";
-    a.rel = "noreferrer";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -58,9 +46,8 @@ export default function LeadDownloadForm({
         return;
       }
       setDone(true);
-      triggerDownload();
     } catch {
-      setError("Could not send your details. Please try again.");
+      setError("Could not send the infographic. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -69,11 +56,13 @@ export default function LeadDownloadForm({
   if (done) {
     return (
       <div className="space-card p-6 section-stack-sm">
-        <p className="font-display font-semibold text-body-md text-white">Your download should start now.</p>
-        <p className="text-body-sm">If it did not, use the button below.</p>
-        <button type="button" onClick={triggerDownload} className="btn-primary text-sm w-fit">
-          <Download size={14} /> Download infographic
-        </button>
+        <p className="font-display font-semibold text-body-md text-white">
+          The infographic is on its way.
+        </p>
+        <p className="text-body-sm">
+          We have emailed the PDF to <span className="text-white">{form.email}</span>.
+          Please check your inbox — and spam, if you do not see it within a few minutes.
+        </p>
       </div>
     );
   }
@@ -145,7 +134,7 @@ export default function LeadDownloadForm({
           disabled={submitting}
         />
         <span>
-          I agree that Elastic Tree may use these details to send the download, as described in the{" "}
+          I agree that Elastic Tree may email me the infographic, as described in the{" "}
           <a href="/privacy" className="text-[var(--amber)] hover:underline">
             Privacy Policy
           </a>
@@ -157,7 +146,7 @@ export default function LeadDownloadForm({
         className="btn-primary text-sm w-fit"
         disabled={submitting || !consent}
       >
-        <Download size={14} /> {submitting ? "Preparing…" : "Download infographic"}
+        <Mail size={14} /> {submitting ? "Sending…" : "Email me the infographic"}
       </button>
     </form>
   );
