@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ETLogo from "./ETLogo";
 import AiGazeLogo from "./AiGazeLogo";
-import { LinkedInIcon } from "@/components/ui/SocialIcons";
+import { LinkedInIcon, InstagramIcon } from "@/components/ui/SocialIcons";
 import { contactChannels, hqSummary, socialLinks } from "@/lib/contact";
 
 const siteNav = [
@@ -45,6 +45,7 @@ const dataWizNav = [
 
 const socialIcons = {
   LinkedIn: LinkedInIcon,
+  Instagram: InstagramIcon,
 } as const;
 
 export default function Footer() {

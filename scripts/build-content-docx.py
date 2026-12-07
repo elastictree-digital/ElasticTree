@@ -123,7 +123,7 @@ def main() -> None:
     add_bullets(doc, site["nav"])
     add_para(doc, "Navbar button: Get in Touch")
     add_para(doc, "Footer: Insight-led market research for FMCG and food-service brands. Smart decisions, simply made — since 2014.")
-    add_para(doc, "Footer email: research@elastictree.com | HQ: Bengaluru, India")
+    add_para(doc, "Footer email: research@elastictree.com | HQ: Chennai, India")
 
     add_h1(doc, "Home Page")
     add_section_fields(doc, site["home"])
