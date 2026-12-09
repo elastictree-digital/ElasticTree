@@ -1,9 +1,7 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { CONTACT_EMAIL } from "@/lib/contact";
 import {
   HER_PERSPECTIVE_PDF_FILENAME,
-  HER_PERSPECTIVE_PDF_PATH,
+  herPerspectivePdfUrl,
   herPerspectiveVisitorHtml,
   herPerspectiveVisitorSubject,
   herPerspectiveVisitorText,
@@ -28,7 +26,7 @@ type ResendPayload = {
   subject: string;
   html: string;
   text?: string;
-  attachments?: { filename: string; content: string }[];
+  attachments?: { filename: string; path?: string; content?: string }[];
 };
 
 async function sendResendEmail(apiKey: string, payload: ResendPayload) {
@@ -98,31 +96,32 @@ export async function POST(request: Request) {
   }
 
   const to = process.env.CONTACT_TO_EMAIL ?? CONTACT_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL ?? "Elastic Tree Website <onboarding@resend.dev>";
+  const configuredFrom =
+    process.env.CONTACT_FROM_EMAIL?.trim() ||
+    "Elastic Tree Website <onboarding@resend.dev>";
+  // onboarding@resend.dev can only deliver to the Resend account owner — not visitors.
+  const visitorFrom = /onboarding@resend\.dev/i.test(configuredFrom)
+    ? `Elastic Tree <${CONTACT_EMAIL}>`
+    : configuredFrom;
+  const from = isLeadDownload ? visitorFrom : configuredFrom;
 
   if (isLeadDownload) {
-    let pdf: Buffer;
-    try {
-      pdf = await readFile(path.join(process.cwd(), HER_PERSPECTIVE_PDF_PATH));
-    } catch (err) {
-      console.error("Her Perspective PDF missing:", err);
-      return Response.json(
-        { error: "The infographic is not available right now. Please try again later." },
-        { status: 500 },
-      );
-    }
+    const site = (
+      process.env.NEXT_PUBLIC_SITE_URL || "https://www.elastictree.com"
+    ).replace(/\/$/, "");
+    const pdfUrl = herPerspectivePdfUrl(site);
 
     const sentToVisitor = await sendResendEmail(apiKey, {
       from,
       to: [email],
       reply_to: CONTACT_EMAIL,
       subject: herPerspectiveVisitorSubject(),
-      html: herPerspectiveVisitorHtml(name),
-      text: herPerspectiveVisitorText(name),
+      html: herPerspectiveVisitorHtml(name, pdfUrl),
+      text: herPerspectiveVisitorText(name, pdfUrl),
       attachments: [
         {
           filename: HER_PERSPECTIVE_PDF_FILENAME,
-          content: pdf.toString("base64"),
+          path: pdfUrl,
         },
       ],
     });
