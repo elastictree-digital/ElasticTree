@@ -2,7 +2,7 @@ import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeader from "@/components/ui/SectionHeader";
 import {
-  BarChart3, FlaskConical, Database, TrendingUp, Search,
+  BarChart3, FlaskConical, Database, TrendingUp, Search, HeartPulse,
   Zap, Target, BarChart2, ArrowRight,
 } from "lucide-react";
 
@@ -90,6 +90,22 @@ const pillars = [
     ],
     usedFor: ["Women's safety", "Gender in media", "Public discourse", "Social insight"],
   },
+  {
+    id: "ethos-pulse",
+    icon: HeartPulse,
+    label: "Ethos Pulse™",
+    color: "#f472b6",
+    tagline: "People insight, inside the organisation",
+    summary:
+      "Employee engagement and HR studies — loyalty dashboards, cohort views, and manager scorecards for leadership teams.",
+    methods: [
+      "Full engagement studies — Loyalty Index, drivers, and manager effectiveness",
+      "Short pulse cycles that stay comparable with the full study",
+      "Exit research on why people leave and whether they would return",
+      "HR studies across onboarding, eNPS, wellbeing, and inclusion",
+    ],
+    usedFor: ["Employee loyalty", "Manager scorecards", "Culture tracking", "Exit insight"],
+  },
 ];
 
 const methodDeliverables = [
@@ -173,8 +189,8 @@ export default function CapabilitiesPage() {
     <>
       <PageHero
         eyebrow="Capabilities"
-        title={<>Five Pillars. <span className="text-gradient-amber">One Team.</span></>}
-        subtitle="Custom marketing research — from product optimisation and brand health to predictive analytics — built to show how people think, choose, and act in the real world."
+        title={<>Six Pillars. <span className="text-gradient-amber">One Team.</span></>}
+        subtitle="Custom marketing research — from brand health and sensory tests to Table Share®, impact studies, and Ethos Pulse™ people insight."
       />
 
       <div className="sticky top-16 z-40 border-b border-white/[0.06] bg-[rgba(10,31,74,0.94)] backdrop-blur-xl">

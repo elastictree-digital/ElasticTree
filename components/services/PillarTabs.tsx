@@ -8,6 +8,7 @@ const tabs = [
   { id: "sensory", label: "Sensory Science" },
   { id: "syndicated", label: "Syndicated" },
   { id: "impact", label: "Impact" },
+  { id: "ethos-pulse", label: "Ethos Pulse" },
 ];
 
 export default function PillarTabs({ activeId }: { activeId?: string }) {
