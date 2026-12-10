@@ -800,6 +800,26 @@ h1, h2, h3, h4, h5, h6 {
   background: rgba(232, 168, 32, 0.1);
 }
 
+.team-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem 0.45rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #0a1f4a;
+  background: var(--amber);
+  box-shadow: 0 0 20px rgba(232, 168, 32, 0.28);
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.team-email:hover {
+  background: var(--amber-light);
+  box-shadow: 0 0 24px rgba(232, 168, 32, 0.4);
+  transform: translateY(-1px);
+}
+
 
 /* ─── Page colour spectrum (site-wide scroll flow) ─── */
 .page-spectrum {

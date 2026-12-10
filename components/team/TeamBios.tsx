@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { Mail } from "lucide-react";
 import { LinkedInIcon } from "@/components/ui/SocialIcons";
 import { usePrefersReducedMotion } from "@/lib/useVisibleCanvas";
 import type { TeamMember } from "@/lib/team";
@@ -75,8 +76,10 @@ export default function TeamBios({ members }: { members: TeamMember[] }) {
             <p className="text-body-sm text-slate-300 max-w-3xl">{member.bio}</p>
             <a
               href={`mailto:${member.email}`}
-              className="mt-3 inline-block text-body-sm text-[var(--teal-bright)] hover:text-[var(--amber)] transition-colors"
+              className="team-email mt-4"
+              aria-label={`Email ${member.name}`}
             >
+              <Mail size={15} aria-hidden />
               {member.email}
             </a>
           </div>

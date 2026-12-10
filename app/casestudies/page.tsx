@@ -24,7 +24,7 @@ export default function CaseStudiesPage() {
       <PageHero
         eyebrow="Our Work"
         title={<>Proof in <span className="text-gradient-amber">Practice</span></>}
-        subtitle={`${postSummaries.length} published studies across analytics, sensory science, syndicated research, AI, and impact.`}
+        subtitle="Studies across analytics, sensory science, syndicated research, AI, and impact."
         toolbar={
           <div className="relative w-full">
             <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
