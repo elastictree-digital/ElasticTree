@@ -1,5 +1,6 @@
 import {
   Database,
+  HeartPulse,
   Layers,
   LineChart,
   MessageCircle,
@@ -62,6 +63,15 @@ export const capabilityOfferings: CapabilityOffering[] = [
     href: "/capabilities#impact",
     Icon: Layers,
     accent: "#fb923c",
+  },
+  {
+    id: "ethos-pulse",
+    title: "Ethos Pulse™",
+    tag: "People",
+    desc: "Employee engagement and HR studies — loyalty dashboards, cohorts, and manager scorecards.",
+    href: "/Ethos-pulse",
+    Icon: HeartPulse,
+    accent: "#f472b6",
   },
   // AI Gaze home card hidden for now
 ];

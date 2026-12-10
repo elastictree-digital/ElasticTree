@@ -73,6 +73,12 @@ export default function TeamBios({ members }: { members: TeamMember[] }) {
             </div>
             <p className="team-role !mb-3">{member.role}</p>
             <p className="text-body-sm text-slate-300 max-w-3xl">{member.bio}</p>
+            <a
+              href={`mailto:${member.email}`}
+              className="mt-3 inline-block text-body-sm text-[var(--teal-bright)] hover:text-[var(--amber)] transition-colors"
+            >
+              {member.email}
+            </a>
           </div>
         </motion.article>
       ))}

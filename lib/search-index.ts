@@ -46,6 +46,12 @@ export const searchIndex: SearchHit[] = [
     subtitle: "Her Perspective and Women in Indian Media",
     group: "Capabilities",
   },
+  {
+    href: "/Ethos-pulse",
+    title: "Ethos Pulse™",
+    subtitle: "Employee engagement and HR studies",
+    group: "Capabilities",
+  },
   ...postSummaries.map((post) => ({
     href: `/casestudies/${post.slug}`,
     title: post.title,
