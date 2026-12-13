@@ -115,10 +115,12 @@ export default function HumanCheck({ value, onChange, disabled }: Props) {
 
   return (
     <div className="relative section-stack-sm">
-      <div className="sr-only" aria-hidden>
-        <label htmlFor="company_website">Website</label>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0"
+        style={{ left: "-10000px" }}
+      >
         <input
-          id="company_website"
           name="website"
           type="text"
           tabIndex={-1}
