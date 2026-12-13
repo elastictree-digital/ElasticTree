@@ -9,6 +9,7 @@ import {
   contactChannels,
   socialLinks,
 } from "@/lib/contact";
+import HumanCheck, { emptyHumanCheck } from "@/components/forms/HumanCheck";
 
 const socialIcons = {
   LinkedIn: LinkedInIcon,
@@ -18,6 +19,7 @@ const socialIcons = {
 export default function ContactPage() {
   const [form, setForm] = useState({ name: "", company: "", email: "", message: "" });
   const [consent, setConsent] = useState(false);
+  const [human, setHuman] = useState(emptyHumanCheck);
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,7 +42,14 @@ export default function ContactPage() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, consent: true }),
+        body: JSON.stringify({
+          ...form,
+          consent,
+          website: human.website,
+          challengeToken: human.token,
+          challengeAnswer: human.answer,
+          turnstileToken: human.turnstile,
+        }),
       });
       const data = await res.json().catch(() => ({}));
 
@@ -211,6 +220,7 @@ export default function ContactPage() {
                     disabled={submitting}
                   />
                 </div>
+                <HumanCheck value={human} onChange={setHuman} disabled={submitting} />
                 <label className="flex items-start gap-3 text-body-sm text-slate-300 cursor-pointer">
                   <input
                     type="checkbox"
@@ -232,7 +242,13 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   className="btn-primary w-full justify-center !rounded-xl"
-                  disabled={submitting || !consent}
+                  disabled={
+                    submitting ||
+                    !consent ||
+                    !human.token ||
+                    (human.mode === "math" && !human.answer.trim()) ||
+                    (human.mode === "turnstile" && !human.turnstile)
+                  }
                 >
                   <Send size={16} aria-hidden /> {submitting ? "Sending…" : "Send Message"}
                 </button>

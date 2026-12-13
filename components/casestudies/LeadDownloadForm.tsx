@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AlertCircle, Mail } from "lucide-react";
+import HumanCheck, { emptyHumanCheck } from "@/components/forms/HumanCheck";
 
 type Props = {
   source: string;
@@ -16,6 +17,7 @@ export default function LeadDownloadForm({
 }: Props) {
   const [form, setForm] = useState({ name: "", company: "", email: "" });
   const [consent, setConsent] = useState(false);
+  const [human, setHuman] = useState(emptyHumanCheck);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
@@ -31,9 +33,13 @@ export default function LeadDownloadForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
-          consent: true,
+          consent,
           source,
           message: `${source} infographic download`,
+          website: human.website,
+          challengeToken: human.token,
+          challengeAnswer: human.answer,
+          turnstileToken: human.turnstile,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -124,6 +130,7 @@ export default function LeadDownloadForm({
           disabled={submitting}
         />
       </div>
+      <HumanCheck value={human} onChange={setHuman} disabled={submitting} />
       <label className="flex items-start gap-3 text-body-sm text-slate-300 cursor-pointer">
         <input
           type="checkbox"
@@ -144,7 +151,13 @@ export default function LeadDownloadForm({
       <button
         type="submit"
         className="btn-primary text-sm w-fit"
-        disabled={submitting || !consent}
+        disabled={
+          submitting ||
+          !consent ||
+          !human.token ||
+          (human.mode === "math" && !human.answer.trim()) ||
+          (human.mode === "turnstile" && !human.turnstile)
+        }
       >
         <Mail size={14} /> {submitting ? "Sending…" : "Email me the infographic"}
       </button>

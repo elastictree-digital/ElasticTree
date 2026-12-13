@@ -1,5 +1,12 @@
 import { CONTACT_EMAIL } from "@/lib/contact";
 import {
+  honeypotFilled,
+  isTurnstileConfigured,
+  originAllowed,
+  verifyChallenge,
+  verifyTurnstile,
+} from "@/lib/form-guard";
+import {
   HER_PERSPECTIVE_PDF_FILENAME,
   herPerspectivePdfUrl,
   herPerspectiveVisitorHtml,
@@ -17,6 +24,10 @@ type ContactPayload = {
   message?: string;
   consent?: boolean;
   source?: string;
+  website?: string;
+  challengeToken?: string;
+  challengeAnswer?: string;
+  turnstileToken?: string;
 };
 
 type ResendPayload = {
@@ -47,6 +58,10 @@ async function sendResendEmail(apiKey: string, payload: ResendPayload) {
 }
 
 export async function POST(request: Request) {
+  if (!originAllowed(request)) {
+    return Response.json({ error: "Invalid request origin." }, { status: 403 });
+  }
+
   const ip = clientIp(request);
   const limited = await rateLimit(`contact:${ip}`, {
     limit: 5,
@@ -66,6 +81,39 @@ export async function POST(request: Request) {
   const email = body.email?.trim();
   const source = body.source?.trim();
   const isLeadDownload = source === "her-perspective";
+
+  if (honeypotFilled(body.website)) {
+    return Response.json({ ok: true, emailed: false });
+  }
+
+  if (isLeadDownload) {
+    const leadLimit = await rateLimit(`her-perspective:${ip}`, {
+      limit: 3,
+      windowMs: 60 * 60_000,
+    });
+    if (!leadLimit.success) return tooManyRequests(leadLimit.resetMs);
+    if (email) {
+      const emailLimit = await rateLimit(`her-perspective-email:${email.toLowerCase()}`, {
+        limit: 3,
+        windowMs: 24 * 60 * 60_000,
+      });
+      if (!emailLimit.success) return tooManyRequests(emailLimit.resetMs);
+    }
+  }
+
+  const challenge = verifyChallenge(body.challengeToken, body.challengeAnswer);
+  if (!challenge.ok) {
+    return Response.json({ error: challenge.reason }, { status: 400 });
+  }
+  if (isTurnstileConfigured()) {
+    const turnstile = await verifyTurnstile(body.turnstileToken, ip);
+    if (!turnstile.ok) {
+      return Response.json(
+        { error: "Please complete the captcha and try again." },
+        { status: 400 },
+      );
+    }
+  }
   const message =
     body.message?.trim() ||
     (isLeadDownload ? "Her Perspective infographic download" : "");
