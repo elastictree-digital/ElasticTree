@@ -124,7 +124,7 @@ export const studioProducts: StudioProduct[] = [
     blurb:
       "Employee satisfaction surveys with loyalty dashboards, cohort views, and manager scorecards.",
     accent: "#fb923c",
-    status: "pilot",
+    status: "live",
     overviewHref: "/Ethos-pulse",
     launch: {
       product: "ethos-pulse",

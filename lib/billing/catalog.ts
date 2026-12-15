@@ -182,6 +182,6 @@ export function studioUrlFor(entry: CatalogSku): string {
   }
   return (
     process.env.NEXT_PUBLIC_ETHOS_PULSE_STUDIO_URL ??
-    "https://www.elastictree.com/ethos-pulse/login"
+    "https://ethos-web-production-fd4dd006.up.railway.app/login"
   );
 }

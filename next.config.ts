@@ -6,7 +6,7 @@ import {
   SECURITY_HEADERS,
 } from "./lib/security-headers";
 
-/** Hidden Ethos Pulse pilot — proxied, not linked from marketing nav. */
+/** Ethos Pulse web is its own host. This rewrite is unused while marketing occupies /Ethos-pulse. */
 const ETHOS_PULSE_ORIGIN =
   process.env.ETHOS_PULSE_ORIGIN?.replace(/\/$/, "") || "https://ethos-pulse.vercel.app";
 
