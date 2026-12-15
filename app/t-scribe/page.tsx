@@ -16,10 +16,6 @@ export const metadata: Metadata = {
   title: "TScribe™ | Research Transcription",
   description:
     "TScribe™ — Elastic Tree research transcription. Whisper upload, Moderator/Respondent roles, projects & folders, qualitative reports, and DOCX/PDF export.",
-  robots: {
-    index: false,
-    follow: false,
-  },
 };
 
 export default function TScribePage() {

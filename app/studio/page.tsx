@@ -8,11 +8,7 @@ import { ArrowRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Studio | Digital Products",
   description:
-    "Elastic Tree Studio — open Survey Studio, AI Gaze, TScribe, QualView, DataWiz, Ethos Pulse, and Table Share from one place (test phase · hidden).",
-  robots: {
-    index: false,
-    follow: false,
-  },
+    "Elastic Tree Studio — open Survey Studio, AI Gaze, TScribe, QualView, DataWiz, Ethos Pulse, and Table Share.",
 };
 
 export default function StudioPage() {
@@ -20,13 +16,13 @@ export default function StudioPage() {
     <>
       <PageHero
         variant="home"
-        eyebrow="Product hub · Private"
+        eyebrow="Product hub"
         title={
           <>
             Studio<span className="text-gradient-amber">.</span>
           </>
         }
-        subtitle="Open the research tools you’ve bought — or explore what’s ready for pilots."
+        subtitle="Open the research tools on your Elastic Tree account."
         actions={
           <>
             <a href="#products" className="btn-primary btn-glow">

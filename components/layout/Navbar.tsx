@@ -16,12 +16,8 @@ import SiteSearch from "@/components/layout/SiteSearch";
 const siteLinks = [
   { href: "/", label: "Home" },
   { href: "/capabilities", label: "Capabilities" },
+  { href: "/studio", label: "Studio" },
   { href: "/table-share", label: "Table Share" },
-  // AI Gaze nav tab hidden for now — page remains at /ai-gaze
-  // QualView nav tab hidden for now — page remains at /Qual-view
-  // DataWiz nav tab hidden for now — page remains at /data-wiz
-  // Survey Studio nav tab hidden for now — page remains at /survey-studio
-  // All studios stay out of public nav during test phase (/studio hub is noindex)
   { href: "/casestudies", label: "Case Studies" },
   { href: "/team", label: "Team" },
   { href: "/contact", label: "Contact" },

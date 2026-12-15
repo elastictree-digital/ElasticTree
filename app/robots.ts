@@ -5,12 +5,11 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // Hidden pilots — path-proxied, not marketed
+      // Account, checkout, and proxied studio apps stay out of the index.
+      // Marketing pages (/studio, /ai-gaze, /data-wiz, /survey-studio, …) are public.
       disallow: [
         "/accounts",
         "/accounts/",
-        "/studio",
-        "/studio/",
         "/checkout",
         "/checkout/",
         "/ethos-pulse",
@@ -19,22 +18,10 @@ export default function robots(): MetadataRoute.Robots {
         "/tscribe/",
         "/TSCRIBE",
         "/TSCRIBE/",
-        "/t-scribe",
-        "/t-scribe/",
-        "/ai-gaze",
-        "/ai-gaze/",
-        "/Qual-view",
-        "/Qual-view/",
-        "/qual-view",
-        "/qual-view/",
         "/qualview",
         "/qualview/",
-        "/data-wiz",
-        "/data-wiz/",
         "/datawiz",
         "/datawiz/",
-        "/survey-studio",
-        "/survey-studio/",
         "/ET-Scout",
         "/ET-Scout/",
         "/et-scout",

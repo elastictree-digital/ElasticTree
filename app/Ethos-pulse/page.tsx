@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   title: "Ethos Pulse | Employee Satisfaction",
   description:
     "Ethos Pulse — Elastic Tree employee satisfaction surveys with loyalty dashboards, cohorts, and manager scorecards.",
-  robots: { index: false, follow: false },
 };
 
 export default function EthosPulsePage() {

@@ -20,10 +20,14 @@ const QUALVIEW_ORIGIN =
   process.env.QUALVIEW_ORIGIN?.replace(/\/$/, "") ||
   "https://web-production-c13b1.up.railway.app";
 
-/** Hidden DataWiz pilot — Railway studio, proxied; marketing at /data-wiz. */
+/** DataWiz studio — Railway app, proxied at /datawiz; marketing at /data-wiz. */
+const DATAWIZ_LIVE = "https://web-production-9bf0c397.up.railway.app";
+const DATAWIZ_RETIRED = new Set(["https://datawiz.up.railway.app"]);
+const configuredDatawiz = process.env.DATAWIZ_ORIGIN?.replace(/\/$/, "");
 const DATAWIZ_ORIGIN =
-  process.env.DATAWIZ_ORIGIN?.replace(/\/$/, "") ||
-  "https://datawiz.up.railway.app";
+  configuredDatawiz && !DATAWIZ_RETIRED.has(configuredDatawiz)
+    ? configuredDatawiz
+    : DATAWIZ_LIVE;
 
 /** ET Scout — Railway app, proxied at /ET-Scout; collectors on et-scout.elastictree.com. */
 const ETSCOUT_ORIGIN =

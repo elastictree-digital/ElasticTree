@@ -19,10 +19,6 @@ export const metadata: Metadata = {
   title: "DataWiz | Crosstab Analysis Studio",
   description:
     "DataWiz — Elastic Tree crosstab studio. Upload survey data and run stub × banner tables with nested banners, significance, weighting, and Excel export.",
-  robots: {
-    index: false,
-    follow: false,
-  },
 };
 
 export default function DataWizPage() {

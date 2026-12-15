@@ -1,8 +1,20 @@
 /** Survey Studio — quantitative survey programming & fielding (Elastic Tree). */
 
+const SURVEY_STUDIO_LIVE =
+  "https://survey-studio-c4548ef4-8c3e-4517-b1f5-40d01dafcb01-production.up.railway.app";
+
+/** Retired hosts still set on older Vercel env. */
+const SURVEY_STUDIO_RETIRED = new Set([
+  "https://survey-studio.up.railway.app",
+  "https://survey-studio-production.up.railway.app",
+]);
+
+const configuredSurveyStudio = process.env.NEXT_PUBLIC_SURVEY_STUDIO_URL?.replace(/\/$/, "");
+
 export const SURVEY_STUDIO_URL =
-  process.env.NEXT_PUBLIC_SURVEY_STUDIO_URL ??
-  "https://survey-studio.up.railway.app";
+  configuredSurveyStudio && !SURVEY_STUDIO_RETIRED.has(configuredSurveyStudio)
+    ? configuredSurveyStudio
+    : SURVEY_STUDIO_LIVE;
 
 export const surveyStudioStats = [
   { val: "Draft → Field", label: "Native ET surveys", accent: "#e8a820" },
@@ -72,7 +84,7 @@ export const surveyStudioApplications = [
   },
   {
     title: "Pilot fieldwork",
-    desc: "Soft-launch collectors while the studio hub stays hidden",
+    desc: "Publish a collector and share the live link with respondents",
     accent: "#a78bfa",
   },
 ] as const;
@@ -82,14 +94,14 @@ export const surveyStudioPricing = [
     name: "Pilot",
     price: "Quote",
     period: "",
-    blurb: "Test-phase access for Elastic Tree customers — contact for unlock.",
+    blurb: "Program and field surveys on your Elastic Tree account.",
     features: [
       "Survey Studio programming & fielding",
       "Studio SSO (same email as other products)",
       "AI draft & translate (fair use)",
-      "Hidden hub · not in public nav",
+      "Public collector links and quotas",
     ],
-    cta: "Contact for pilot",
+    cta: "Open Studio",
     highlighted: true,
   },
 ] as const;

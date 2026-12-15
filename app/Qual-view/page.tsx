@@ -15,10 +15,6 @@ export const metadata: Metadata = {
   title: "QualView | Live Qualitative Viewing Room",
   description:
     "QualView — Elastic Tree live qualitative viewing room. Moderator, respondents, and client observers with live transcript, engagement overlays, and ET consulting PPTX.",
-  robots: {
-    index: false,
-    follow: false,
-  },
 };
 
 export default function QualViewPage() {

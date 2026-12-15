@@ -18,10 +18,6 @@ export const metadata: Metadata = {
   title: "Survey Studio | Quantitative Programming",
   description:
     "Survey Studio — Elastic Tree survey programming and fielding. Draft, design, translate, publish, and collect — same engine as ET Scout.",
-  robots: {
-    index: false,
-    follow: false,
-  },
 };
 
 export default function SurveyStudioPage() {
@@ -143,7 +139,7 @@ export default function SurveyStudioPage() {
         <SectionHeader
           label="Built For"
           title="Where teams use Survey Studio"
-          subtitle="Programming desks and pilot fieldwork — hidden while we test."
+          subtitle="Programming desks, tracking waves, and live fieldwork."
           className="mb-10"
         />
         <div className="content-grid-2 lg:grid-cols-3 gap-6">

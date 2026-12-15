@@ -40,7 +40,7 @@ export type StudioProduct = {
   };
 };
 
-/** Customer-facing studios on elastictree.com (hidden hub — test phase). */
+/** Customer-facing studios on elastictree.com. */
 export const studioProducts: StudioProduct[] = [
   {
     id: "survey-studio",
@@ -50,7 +50,7 @@ export const studioProducts: StudioProduct[] = [
     blurb:
       "Draft, design, translate, and field native Elastic Tree surveys — same engine as ET Scout Survey Studio.",
     accent: "#e8a820",
-    status: "pilot",
+    status: "live",
     overviewHref: "/survey-studio",
     launch: {
       product: "survey-studio",
@@ -65,7 +65,7 @@ export const studioProducts: StudioProduct[] = [
     blurb:
       "Predictive eye tracking for packs, shelves, and ads — heat maps, gaze path, and branded reports without hardware.",
     accent: "#e8a820",
-    status: "pilot",
+    status: "live",
     overviewHref: "/ai-gaze",
     launch: {
       product: "ai-gaze",
@@ -80,7 +80,7 @@ export const studioProducts: StudioProduct[] = [
     blurb:
       "Research-grade transcription for DIs and FGDs — Whisper, Moderator / Respondent roles, editable studios, and export.",
     accent: "#2dd4bf",
-    status: "pilot",
+    status: "live",
     overviewHref: "/t-scribe",
     launch: {
       product: "tscribe",
@@ -95,7 +95,7 @@ export const studioProducts: StudioProduct[] = [
     blurb:
       "Live FGD / IDI viewing rooms — moderator, respondents, observers, transcript, and Elastic Tree–ready reports.",
     accent: "#38bdf8",
-    status: "soon",
+    status: "live",
     overviewHref: "/Qual-view",
     launch: {
       product: "qualview",
@@ -109,7 +109,7 @@ export const studioProducts: StudioProduct[] = [
     blurb:
       "Stub × banner crosstab studio with nested breaks, significance testing, weighting, and Excel packs.",
     accent: "#a78bfa",
-    status: "soon",
+    status: "live",
     overviewHref: "/data-wiz",
     launch: {
       product: "datawiz",

@@ -52,7 +52,7 @@ const shipped = [
   {
     id: "privacy",
     title: "Privacy basics",
-    desc: "Cookie consent banner, published Privacy Policy and Terms, and soft-hidden account / studio hub routes that stay out of search indexes.",
+    desc: "Cookie consent banner, published Privacy Policy and Terms. Account and checkout routes stay out of search indexes.",
     Icon: Cookie,
   },
 ] as const;
