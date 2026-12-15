@@ -12,7 +12,7 @@ import {
   surveyStudioStats,
   surveyStudioWorkflow,
 } from "@/lib/survey-studio";
-import { ArrowRight, ClipboardList, Sparkles } from "lucide-react";
+import { ArrowRight, ClipboardList } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Survey Studio | Quantitative Programming",
@@ -171,10 +171,6 @@ export default function SurveyStudioPage() {
               studioUrl={SURVEY_STUDIO_URL}
               label="Launch Studio"
             />
-            <Link href="/studio" className="btn-secondary inline-flex items-center gap-2">
-              <Sparkles size={16} aria-hidden />
-              All studios
-            </Link>
           </div>
         </div>
       </section>

@@ -12,7 +12,6 @@ export const searchIndex: SearchHit[] = [
   { href: "/", title: "Home", subtitle: "We Watch. We Ask. We Understand.", group: "Pages" },
   { href: "/capabilities", title: "Capabilities", subtitle: "Market research, analytics, sensory, Table Share®, impact", group: "Pages" },
   { href: "/table-share", title: "Table Share®", subtitle: "Food-service consumption panel across 16 cities", group: "Pages" },
-  { href: "/studio", title: "Studio", subtitle: "Survey Studio, AI Gaze, TScribe, QualView, DataWiz, Ethos Pulse", group: "Pages" },
   { href: "/ai-gaze", title: "AI Gaze™", subtitle: "Predictive eye tracking for packs, shelves, and ads", group: "Pages" },
   { href: "/survey-studio", title: "Survey Studio™", subtitle: "Program and field native Elastic Tree surveys", group: "Pages" },
   { href: "/data-wiz", title: "DataWiz", subtitle: "Stub × banner crosstabs and Excel packs", group: "Pages" },

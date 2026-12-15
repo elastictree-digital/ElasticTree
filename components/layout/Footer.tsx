@@ -9,7 +9,6 @@ import { contactChannels, hqSummary, socialLinks } from "@/lib/contact";
 
 const siteNav = [
   { label: "Capabilities", href: "/capabilities" },
-  { label: "Studio", href: "/studio" },
   { label: "Table Share", href: "/table-share" },
   { label: "Case Studies", href: "/casestudies" },
   { label: "Team", href: "/team" },

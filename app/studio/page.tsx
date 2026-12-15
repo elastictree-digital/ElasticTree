@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Studio | Digital Products",
   description:
     "Elastic Tree Studio — open Survey Studio, AI Gaze, TScribe, QualView, DataWiz, Ethos Pulse, and Table Share.",
+  robots: { index: false, follow: false },
 };
 
 export default function StudioPage() {

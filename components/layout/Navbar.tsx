@@ -16,7 +16,6 @@ import SiteSearch from "@/components/layout/SiteSearch";
 const siteLinks = [
   { href: "/", label: "Home" },
   { href: "/capabilities", label: "Capabilities" },
-  { href: "/studio", label: "Studio" },
   { href: "/table-share", label: "Table Share" },
   { href: "/casestudies", label: "Case Studies" },
   { href: "/team", label: "Team" },

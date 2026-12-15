@@ -5,11 +5,12 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // Account, checkout, and proxied studio apps stay out of the index.
-      // Marketing pages (/studio, /ai-gaze, /data-wiz, /survey-studio, …) are public.
+      // Account, checkout, the studio hub, and proxied studio apps stay out of the index.
       disallow: [
         "/accounts",
         "/accounts/",
+        "/studio",
+        "/studio/",
         "/checkout",
         "/checkout/",
         "/ethos-pulse",
