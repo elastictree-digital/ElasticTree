@@ -2,7 +2,7 @@ import { randomBytes } from "crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
 import path from "path";
 import { Redis } from "@upstash/redis";
-import { getUserByEmail, hashToken, setPassword } from "@/lib/auth/users";
+import { getUserByEmail, hashToken, markEmailVerified, setPassword } from "@/lib/auth/users";
 
 function redis(): Redis | null {
   const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
@@ -51,7 +51,7 @@ export async function resetWithToken(token: string, password: string): Promise<b
     const row = await r.get<{ email: string; expiresAt: number }>(`et:reset:${tokenHash}`);
     if (!row || row.expiresAt < Date.now()) return false;
     await r.del(`et:reset:${tokenHash}`);
-    return setPassword(row.email, password);
+    return setPasswordFromMailbox(row.email, password);
   }
   const p = filePath();
   if (!existsSync(p)) return false;
@@ -63,5 +63,12 @@ export async function resetWithToken(token: string, password: string): Promise<b
   if (!row || row.expiresAt < Date.now()) return false;
   delete map[tokenHash];
   writeFileSync(p, JSON.stringify(map), "utf8");
-  return setPassword(row.email, password);
+  return setPasswordFromMailbox(row.email, password);
+}
+
+/** A reset link was opened from the inbox, so the address is proven too. */
+async function setPasswordFromMailbox(email: string, password: string): Promise<boolean> {
+  const ok = await setPassword(email, password);
+  if (ok) await markEmailVerified(email);
+  return ok;
 }

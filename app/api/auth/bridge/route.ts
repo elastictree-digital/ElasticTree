@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import { issueBridgeCode, isSsoEnabled, accountsSignInUrl } from "@/lib/auth/users";
 import { isAllowedBridgeReturnUrl } from "@/lib/auth/return-url";
+import { sendVerifyEmail, sessionEmailVerified } from "@/lib/auth/verify-email";
 
 /**
  * Studio entry bridge.
@@ -36,6 +37,25 @@ export async function GET(request: Request) {
   }
 
   const email = session.user.email;
+  const provider = (session.user as { provider?: string }).provider;
+
+  // Studios trust this email outright, so it must be one the person has
+  // proved they own. Unconfirmed password accounts get a fresh link instead.
+  if (!(await sessionEmailVerified(email, provider))) {
+    try {
+      await sendVerifyEmail(email);
+    } catch (err) {
+      console.error("[ET Auth] confirmation email failed", err);
+    }
+    if (format === "json") {
+      return Response.json(
+        { authenticated: true, emailVerified: false, email },
+        { status: 403 },
+      );
+    }
+    return Response.redirect(`${site}/accounts?confirm=sent`);
+  }
+
   let code: string;
   try {
     code = await issueBridgeCode(email);

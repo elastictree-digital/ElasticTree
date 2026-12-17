@@ -49,6 +49,8 @@ export type AccountDashboard = {
   email: string;
   name?: string | null;
   isEmployee: boolean;
+  /** False until a password account confirms its address; plans and staff access stay hidden until then. */
+  emailVerified: boolean;
   tools: AccountTool[];
   invoices: AccountInvoice[];
   activePlanLines: string[];
@@ -148,10 +150,13 @@ function planSummaryForProduct(
 export async function buildAccountDashboard(input: {
   email: string;
   name?: string | null;
+  emailVerified: boolean;
 }): Promise<AccountDashboard> {
   const email = input.email.trim().toLowerCase();
-  const isEmployee = isEtEmployeeEmail(email);
-  const orders = await listOrdersByEmail(email);
+  const emailVerified = input.emailVerified;
+  // Staff access and someone's PayU history only show for a proven mailbox.
+  const isEmployee = emailVerified && isEtEmployeeEmail(email);
+  const orders = emailVerified ? await listOrdersByEmail(email) : [];
   const paid = orders.filter(
     (o) => o.status === "fulfilled" || o.status === "success",
   );
@@ -233,6 +238,7 @@ export async function buildAccountDashboard(input: {
     email,
     name: input.name ?? null,
     isEmployee,
+    emailVerified,
     tools,
     invoices,
     activePlanLines,

@@ -9,6 +9,8 @@ export type EtUser = {
   name?: string | null;
   passwordHash?: string | null;
   providers: string[];
+  /** Set once the person has proved they own the mailbox (OAuth, confirm link or reset link). */
+  emailVerifiedAt?: string | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -125,6 +127,8 @@ export async function upsertOAuthUser(input: {
       ...existing,
       name: input.name ?? existing.name,
       providers,
+      // Google, Microsoft and LinkedIn only hand us addresses they have checked.
+      emailVerifiedAt: existing.emailVerifiedAt ?? now,
       updatedAt: now,
     });
   }
@@ -134,9 +138,24 @@ export async function upsertOAuthUser(input: {
     name: input.name ?? null,
     passwordHash: null,
     providers: [input.provider],
+    emailVerifiedAt: now,
     createdAt: now,
     updatedAt: now,
   });
+}
+
+export async function markEmailVerified(email: string): Promise<boolean> {
+  const user = await getUserByEmail(email);
+  if (!user) return false;
+  if (user.emailVerifiedAt) return true;
+  const now = new Date().toISOString();
+  await saveUser({ ...user, emailVerifiedAt: now, updatedAt: now });
+  return true;
+}
+
+export async function isEmailVerified(email: string): Promise<boolean> {
+  const user = await getUserByEmail(email);
+  return Boolean(user?.emailVerifiedAt);
 }
 
 export async function createPasswordUser(input: {
@@ -158,6 +177,7 @@ export async function createPasswordUser(input: {
     name: input.name?.trim() || null,
     passwordHash: hashPassword(input.password),
     providers: ["credentials"],
+    emailVerifiedAt: null,
     createdAt: now,
     updatedAt: now,
   });

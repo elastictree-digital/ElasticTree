@@ -32,6 +32,17 @@ export default function AccountDashboardView({ data }: { data: AccountDashboard 
         <AccountSignOutButton />
       </div>
 
+      {!data.emailVerified ? (
+        <p
+          role="status"
+          className="mb-8 rounded-lg border border-[var(--amber)]/40 px-4 py-3 text-body-sm text-slate-200"
+        >
+          Confirm your email to open studios and see your plans. We&apos;ve sent a link to{" "}
+          {data.email}. If it hasn&apos;t arrived, open any studio from this page and we&apos;ll
+          send a new one.
+        </p>
+      ) : null}
+
       <section className="mb-10">
         <h2 className="font-display font-bold text-white text-lg mb-2">Plans</h2>
         <p className="text-body-sm text-slate-400 mb-4">

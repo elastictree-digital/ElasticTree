@@ -8,9 +8,24 @@ const EXACT_HOSTS = new Set([
   "www.elastictree.com",
   "localhost",
   "127.0.0.1",
+  // Studio hosts in use today. Anyone can create a *.up.railway.app or
+  // *.vercel.app app for free, so those domains are never trusted as a whole:
+  // add a new studio here or in ET_BRIDGE_ALLOWED_ORIGINS.
+  "aigaze-production.up.railway.app",
+  "et-scout.up.railway.app",
+  "ethos-pulse.vercel.app",
+  "ethos-web-production-fd4dd006.up.railway.app",
+  "survey-studio.up.railway.app",
+  "survey-studio-production.up.railway.app",
+  "survey-studio-c4548ef4-8c3e-4517-b1f5-40d01dafcb01-production.up.railway.app",
+  "table-share-production.up.railway.app",
+  "web-production-9bf0c397.up.railway.app",
+  "web-production-b8066.up.railway.app",
+  "web-production-c13b1.up.railway.app",
 ]);
 
-const HOST_SUFFIXES = [".elastictree.com", ".up.railway.app", ".vercel.app"];
+// Only subdomains of the company's own domain are trusted by suffix.
+const HOST_SUFFIXES = [".elastictree.com"];
 
 function envOrigins(): string[] {
   const keys = [
