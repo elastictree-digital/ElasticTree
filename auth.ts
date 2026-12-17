@@ -161,6 +161,8 @@ export const authConfig = {
         session.user.email = (token.email as string) || session.user.email;
         session.user.name = (token.name as string) || session.user.name;
         (session.user as { id?: string }).id = token.sub as string;
+        (session.user as { provider?: string }).provider =
+          (token.provider as string | undefined) ?? undefined;
       }
       return session;
     },

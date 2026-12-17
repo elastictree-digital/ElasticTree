@@ -1,4 +1,5 @@
 import { createPasswordUser, isSsoEnabled } from "@/lib/auth/users";
+import { sendVerifyEmail } from "@/lib/auth/verify-email";
 import { clientIp, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
@@ -27,7 +28,15 @@ export async function POST(request: Request) {
 
   try {
     const user = await createPasswordUser({ email, password, name });
-    return Response.json({ ok: true, email: user.email });
+    // The account can sign in now, but studios and staff access wait until
+    // the address is confirmed from its inbox.
+    let devVerifyUrl: string | undefined;
+    try {
+      devVerifyUrl = (await sendVerifyEmail(user.email)).devUrl;
+    } catch (err) {
+      console.error("[ET Auth] confirmation email failed", err);
+    }
+    return Response.json({ ok: true, email: user.email, verifyEmailSent: true, devVerifyUrl });
   } catch (err) {
     return Response.json(
       { error: err instanceof Error ? err.message : "Could not register" },
