@@ -11,7 +11,7 @@ const CSP_BASE = [
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https:",
   "connect-src 'self' https://www.elastictree.com https://*.elastictree.com https://*.up.railway.app https://*.vercel.app https://accounts.google.com https://login.microsoftonline.com https://www.linkedin.com https://challenges.cloudflare.com",
-  "frame-src 'self' https://challenges.cloudflare.com",
+  "frame-src 'self' https://challenges.cloudflare.com https://www.youtube-nocookie.com",
   "frame-ancestors 'self'",
   "form-action 'self' https://secure.payu.in https://test.payu.in https://*.payu.in",
   "base-uri 'self'",

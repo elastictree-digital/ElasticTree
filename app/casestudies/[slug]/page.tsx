@@ -103,6 +103,33 @@ export default async function PostPage({
           {renderPostContent(post.content)}
         </article>
 
+        {post.video ? (
+          <section className="mt-12 text-left" aria-labelledby="post-video-heading">
+            <h2
+              id="post-video-heading"
+              className="font-display font-semibold text-body-md text-white mb-2"
+            >
+              Watch the video
+            </h2>
+            {post.video.intro ? (
+              <p className="text-body-sm mb-4">{post.video.intro}</p>
+            ) : null}
+            <div className="space-card overflow-hidden">
+              <div className="relative w-full aspect-video">
+                <iframe
+                  className="absolute inset-0 h-full w-full"
+                  src={`https://www.youtube-nocookie.com/embed/${post.video.youtubeId}?rel=0`}
+                  title={post.video.title}
+                  loading="lazy"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          </section>
+        ) : null}
+
         {post.leadDownloadHref ? (
           <div className="mt-12">
             <LeadDownloadForm source={post.slug} />

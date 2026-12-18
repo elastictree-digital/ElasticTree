@@ -22,6 +22,12 @@ export interface Post {
   ctaHref?: string;
   ctaLabel?: string;
   leadDownloadHref?: string;
+  /** Optional YouTube video shown under the article body. */
+  video?: {
+    youtubeId: string;
+    title: string;
+    intro?: string;
+  };
   content: string;
 }
 
@@ -115,6 +121,12 @@ Elastic Tree deployed **AI Gaze™** — our proprietary AI-simulated eye-tracki
     date: "2026-03-01",
     hasPdf: false,
     leadDownloadHref: "/downloads/her-perspective-infographics-march-2026.pdf",
+    video: {
+      youtubeId: "v89N8PaLj_Y",
+      title: "Her Perspective: National Survey on Women's Priorities and Safety Interventions",
+      intro:
+        "We have turned the Her Perspective findings into a short video. It shows where women's safety sits among 16 national priorities, and why most women would rather invest in prevention than in more policing.",
+    },
     ctaTitle: "More impact research",
     ctaBody:
       "Read Women in Indian Media and other social studies from Elastic Tree.",
